@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10162d">
+  <title>Quiz Master | 퀴즈 마스터 · 知识问答大师</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" id="brand-home" href="#" aria-label="Quiz Master 홈 / 首页">
+        <span class="brand-mark">Q</span>
+        <span>QUIZ <b>MASTER</b></span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> 지식을 테스트해 보세요 / 测试你的知识</div>
+    </header>
+
+    <section id="start-screen" class="screen start-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">한중 이중 언어 퀴즈 · 韩中双语问答体验</p>
+        <h1>퀴즈 마스터<br><span>知识问答大师</span></h1>
+        <p class="hero-description">재미있게 배우고 실력을 확인하세요.<br>在趣味问答中学习，检验你的知识储备。</p>
+      </div>
+
+      <div class="setup-card">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">준비되셨나요? · 准备好了吗？</p>
+            <h2>게임 설정 / 游戏设置</h2>
+          </div>
+          <span class="sparkle" aria-hidden="true">✦</span>
+        </div>
+
+        <label for="category">카테고리 선택 / 选择题目类别</label>
+        <select id="category">
+          <option value="all">전체 / 全部类别</option>
+          <option value="general">일반 상식 / 常识</option>
+          <option value="science">과학 / 科学</option>
+          <option value="history">역사 / 历史</option>
+          <option value="technology">컴퓨터 / 计算机</option>
+        </select>
+
+        <label for="question-count">문제 수 / 题目数量</label>
+        <select id="question-count">
+          <option value="5">5문제 / 5题</option>
+          <option value="10" selected>10문제 / 10题</option>
+          <option value="15">15문제 / 15题</option>
+        </select>
+
+        <button id="start-btn" type="button" class="primary-btn"><span>게임 시작하기 / 开始游戏</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+        <p class="home-best">🏅 최고 점수 / 历史最高分：<b id="home-best-score">0</b>점 / 分</p>
+        <p class="small-hint">정답을 선택하면 바로 결과를 확인할 수 있습니다.<br>选择答案后即可立即查看结果。</p>
+      </div>
+
+      <div class="feature-row">
+        <div><span class="feature-icon" aria-hidden="true">🎯</span><b>즉시 채점 / 即时评分</b><small>바로 확인 / 即时反馈</small></div>
+        <div><span class="feature-icon" aria-hidden="true">🌏</span><b>이중 언어 / 双语体验</b><small>한국어 + 简体中文</small></div>
+        <div><span class="feature-icon" aria-hidden="true">🏆</span><b>최고 기록 / 最佳成绩</b><small>기록 저장 / 自动保存</small></div>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen hidden">
+      <div class="quiz-topline">
+        <button id="quit-btn" type="button" class="text-btn">← 나가기 / 退出</button>
+        <div class="score-pill">⭐ <span id="score">0</span>점 / 分</div>
+      </div>
+      <div class="progress-meta">
+        <span id="question-counter">문제 1 / 10 · 第 1 / 10 题</span>
+        <span id="category-label">일반 상식 / 常识</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+
+      <article class="question-card">
+        <div class="question-number" id="question-number">문제 01 · 第 01 题</div>
+        <h2 id="question-text">문제가 여기에 표시됩니다. / 题目将显示在这里。</h2>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <button id="next-btn" type="button" class="primary-btn hidden"><span>다음 문제 / 下一题</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+      </article>
+      <p class="quiz-footnote">천천히 생각하고 가장 알맞은 답을 선택하세요.<br>仔细思考，选择最合适的答案。</p>
+    </section>
+
+    <section id="result-screen" class="screen result-screen hidden">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <p class="eyebrow">퀴즈 완료! · 挑战完成</p>
+      <h1>수고하셨습니다!<br><span>恭喜完成挑战！</span></h1>
+      <p class="result-subtitle" id="result-message">멋진 도전이었습니다. / 这是一场精彩的挑战。</p>
+      <div class="result-card">
+        <div class="result-score"><strong id="final-score">0</strong><span>점 / 分</span></div>
+        <div class="result-stats">
+          <div><strong id="correct-count">0</strong><span>정답 / 答对</span></div>
+          <div><strong id="wrong-count">0</strong><span>오답 / 答错</span></div>
+          <div><strong id="accuracy">0%</strong><span>정답률 / 正确率</span></div>
+        </div>
+      </div>
+      <p class="best-record">🏅 최고 점수 / 历史最高分：<b id="best-score">0</b>점 / 分</p>
+      <div class="result-actions">
+        <button id="restart-btn" type="button" class="primary-btn"><span>다시 도전하기 / 再挑战一次</span><span class="btn-arrow" aria-hidden="true">↻</span></button>
+        <button id="home-btn" type="button" class="secondary-btn">처음으로 / 返回首页</button>
+      </div>
+    </section>
+
+    <div id="quit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quit-modal-title">
+      <div class="modal-card">
+        <h2 id="quit-modal-title">게임을 종료할까요?<br><span>要退出本局游戏吗？</span></h2>
+        <p>진행 중인 점수와 문제는 저장되지 않습니다.<br>当前进度和得分将不会保存。</p>
+        <div class="modal-actions">
+          <button id="cancel-quit-btn" type="button" class="secondary-btn">계속 풀기 / 继续答题</button>
+          <button id="confirm-quit-btn" type="button" class="danger-btn">나가기 / 确认退出</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>QUIZ MASTER <span>·</span> 배우는 즐거움, 도전하는 재미 / 学习的乐趣，挑战的精彩</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
